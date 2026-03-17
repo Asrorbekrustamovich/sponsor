@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Mening to'lovlarim{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --success: #10b981;
+        --success-light: #d1fae5;
+        --warning: #f59e0b;
+        --warning-light: #fef3c7;
+        --danger: #ef4444;
+        --danger-light: #fee2e2;
+        --surface: #ffffff;
+        --surface-hover: #f8fafc;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --text-muted: #94a3b8;
+        --border: #e2e8f0;
+        --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+    
+
+    
+
+    .page-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem;
+    }
+
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    .page-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+        color: #64748b;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .stat-icon {
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: #64748b;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    /* Table */
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+    }
+
+    .payments-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .payments-table thead {
+        background: var(--surface-hover);
+    }
+
+    .payments-table th {
+        padding: 1rem 1.5rem;
+        text-align: left;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 2px solid #e2e8f0;
+    }
+
+    .payments-table tbody tr {
+        transition: background-color 0.15s ease;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .payments-table tbody tr:hover {
+        background: var(--surface-hover);
+    }
+
+    .payments-table td {
+        padding: 1rem 1.5rem;
+        font-size: 0.9375rem;
+        color: #0f172a;
+    }
+
+    .student-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .student-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--gradient-1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: white;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+
+    .student-details {
+        flex: 1;
+    }
+
+    .student-name {
+        font-weight: 600;
+        margin-bottom: 0.125rem;
+    }
+
+    .student-username {
+        font-size: 0.8125rem;
+        color: #94a3b8;
+    }
+
+    .amount-cell {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #6366f1;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: var(--warning-light);
+        color: #92400e;
+    }
+
+    .status-accepted {
+        background: var(--success-light);
+        color: #065f46;
+    }
+
+    .status-rejected {
+        background: var(--danger-light);
+        color: #991b1b;
+    }
+
+    .date-cell {
+        color: #64748b;
+        font-size: 0.875rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        opacity: 0.4;
+    }
+
+    .empty-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.375rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-text {
+        color: #64748b;
+        margin-bottom: 2rem;
+    }
+
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        background: #6366f1;
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .btn-action:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .page-container {
+            padding: 1.5rem 1rem;
+        }
+
+        .payments-table {
+            font-size: 0.875rem;
+        }
+
+        .payments-table th,
+        .payments-table td {
+            padding: 0.75rem 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">💳 Mening to'lovlarim</h1>
+        <p class="page-subtitle">Barcha to'lovlaringizni kuzatib boring</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-label">Jami to'lovlar</div>
+            <div class="stat-value">{{ total_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-label">Kutilmoqda</div>
+            <div class="stat-value">{{ pending_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-label">Tasdiqlangan</div>
+            <div class="stat-value">{{ accepted_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Jami summa</div>
+            <div class="stat-value">{{ total_amount|floatformat:0 }}</div>
+        </div>
+    </div>
+
+    <!-- Payments Table -->
+    {% if payments %}
+        <div class="table-container">
+            <table class="payments-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Talaba</th>
+                        <th>Universitet</th>
+                        <th>Summa</th>
+                        <th>Status</th>
+                        <th>Sana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payment in payments %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>
+                            <div class="student-info">
+                                <div class="student-avatar">
+                                    {{ payment.application.student.first_name|first|upper }}{{ payment.application.student.last_name|first|upper }}
+                                </div>
+                                <div class="student-details">
+                                    <div class="student-name">
+                                        {{ payment.application.student.get_full_name }}
+                                    </div>
+                                    <div class="student-username">
+                                        @{{ payment.application.student.username }}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ payment.application.university.name|truncatewords:5 }}</td>
+                        <td class="amount-cell">{{ payment.amount|floatformat:0 }} so'm</td>
+                        <td>
+                            {% if payment.status == 'pending' %}
+                                <span class="status-badge status-pending">⏳ Kutilmoqda</span>
+                            {% elif payment.status == 'accepted' %}
+                                <span class="status-badge status-accepted">✅ Qabul qilindi</span>
+                            {% elif payment.status == 'rejected' %}
+                                <span class="status-badge status-rejected">❌ Rad etildi</span>
+                            {% endif %}
+                        </td>
+                        <td class="date-cell">{{ payment.created_at|date:'d.m.Y H:i' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="table-container">
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h3 class="empty-title">Hozircha to'lovlar yo'q</h3>
+                <p class="empty-text">
+                    Siz hali hech qanday to'lov qilmagansiz. Talabalarni tanlang va sponsorlik qiling!
+                </p>
+                <a href="{% url 'main:student_list' %}" class="btn-action">
+                    👨‍🎓 Talabalarni ko'rish
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    // Format amounts
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.amount-cell, .stat-value').forEach(el => {
+            const text = el.textContent.trim();
+            
+            // Check if it's a number with "so'm"
+            const match = text.match(/^([\d.]+)\s*so'm$/);
+            if (match) {
+                const number = match[1].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+                el.textContent = `${number} so'm`;
+            }
+            // Check if it's just a number
+            else if (!isNaN(text) && text !== '') {
+                const number = parseInt(text).toLocaleString('ru-RU');
+                el.textContent = number;
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,758 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Ariza yaratish - File Upload{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --success: #10b981;
+        --success-light: #d1fae5;
+        --warning: #f59e0b;
+        --warning-light: #fef3c7;
+        --danger: #ef4444;
+        --danger-light: #fee2e2;
+        --surface: #ffffff;
+        --surface-hover: #f8fafc;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --text-muted: #94a3b8;
+        --border: #e2e8f0;
+        --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+    
+
+    
+
+    .page-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    .page-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.875rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #0f172a;
+    }
+
+    .page-subtitle {
+        color: #64748b;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-section-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #6366f1;
+        color: #0f172a;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #0f172a;
+    }
+
+    .form-label.required::after {
+        content: ' *';
+        color: #ef4444;
+    }
+
+    .form-input,
+    .form-select {
+        width: 100%;
+        padding: 0.875rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .form-helper {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin-top: 0.5rem;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 1rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .btn-primary {
+        background: #6366f1;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #4f46e5;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-secondary {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+
+    .btn-secondary:hover {
+        background: #d1d5db;
+    }
+
+    .btn-document {
+        background: #6366f1;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        width: auto;
+        flex: none;
+    }
+
+    .btn-document:hover {
+        background: #4f46e5;
+    }
+
+    /* Messages */
+    .alert {
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+    }
+
+    .alert-error {
+        background: var(--danger-light);
+        color: #991b1b;
+        border: 1px solid #fca5a5;
+    }
+
+    /* Documents Summary */
+    .documents-summary {
+        background: var(--surface-hover);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+    }
+
+    .document-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .document-item:last-child {
+        border-bottom: none;
+    }
+
+    .document-item-name {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex: 1;
+    }
+
+    .document-item-icon {
+        font-size: 1.5rem;
+    }
+
+    .document-item-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .document-item-title {
+        font-weight: 600;
+        color: #0f172a;
+        font-size: 0.95rem;
+    }
+
+    .document-item-status {
+        font-size: 0.8rem;
+        color: #64748b;
+    }
+
+    .document-item-status.uploaded {
+        color: #10b981;
+        font-weight: 600;
+    }
+
+    .document-item-action {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .btn-upload-doc {
+        background: #6366f1;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: all 0.2s ease;
+    }
+
+    .btn-upload-doc:hover {
+        background: #4f46e5;
+    }
+
+    .btn-upload-doc.uploaded {
+        background: #10b981;
+    }
+
+    /* Modal Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+        animation: fadeIn 0.3s ease;
+    }
+
+    .modal.show {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .modal-content {
+        background-color: white;
+        margin: 2rem auto;
+        padding: 2rem;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 600px;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #6366f1;
+    }
+
+    .modal-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #64748b;
+        transition: color 0.2s ease;
+    }
+
+    .modal-close:hover {
+        color: #0f172a;
+    }
+
+    .modal-body {
+        padding: 2rem;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+    .upload-area {
+        border: 2px dashed #e2e8f0;
+        border-radius: 8px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background: var(--surface-hover);
+        margin-bottom: 1.5rem;
+    }
+
+    .upload-area:hover {
+        border-color: #6366f1;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(99, 102, 241, 0.02) 100%);
+    }
+
+    .upload-area.dragover {
+        border-color: #6366f1;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(99, 102, 241, 0.05) 100%);
+    }
+
+    .upload-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .upload-text {
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 0.5rem;
+    }
+
+    .upload-helper {
+        font-size: 0.85rem;
+        color: #64748b;
+    }
+
+    .file-input {
+        display: none;
+    }
+
+    .uploaded-files-list {
+        margin-top: 1rem;
+    }
+
+    .uploaded-file-item {
+        background: var(--success-light);
+        padding: 0.75rem;
+        border-radius: 6px;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .uploaded-file-name {
+        color: #065f46;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    .btn-remove-file {
+        background: none;
+        border: none;
+        color: #ef4444;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .modal-footer {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+    }
+
+    .btn-modal {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn-modal-primary {
+        background: #6366f1;
+        color: white;
+    }
+
+    .btn-modal-primary:hover {
+        background: #4f46e5;
+    }
+
+    .btn-modal-secondary {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+
+    .btn-modal-secondary:hover {
+        background: #d1d5db;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .page-container {
+            padding: 1rem;
+        }
+
+        .form-card {
+            padding: 1.5rem;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+
+        .modal-content {
+            width: 95%;
+            margin: 1rem auto;
+            padding: 1.5rem;
+        }
+
+        .document-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .document-item-action {
+            width: 100%;
+            margin-top: 0.75rem;
+        }
+
+        .btn-upload-doc {
+            flex: 1;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <!-- Header -->
+    <div class="page-header">
+        <h1 class="page-title">📋 Ariza Yaratish</h1>
+        <p class="page-subtitle">Hujjatlarni yuklash bilan ariza yuborish</p>
+    </div>
+
+    <!-- Error Messages -->
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+        <span onclick="this.parentElement.style.display='none';" style="float:right; cursor:pointer; font-weight:bold;">×</span>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" id="applicationForm">
+        {% csrf_token %}
+
+        <!-- Basic Info Section -->
+        <div class="form-card">
+            <div class="form-section-title">🏫 Asosiy Ma'lumot</div>
+
+            <!-- University (from profile, read-only) -->
+            <div class="form-group">
+                <label class="form-label">Universitet</label>
+                <div style="padding: 0.875rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; color: #334155; font-weight: 500;">
+                    🏛️ {{ student_university.name|default:"Profilingizda universitet ko'rsatilmagan" }}
+                </div>
+            </div>
+
+            <!-- Faculty (from profile, read-only) -->
+            <div class="form-group">
+                <label class="form-label">Fakultet</label>
+                <div style="padding: 0.875rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; color: #334155; font-weight: 500;">
+                    🏫 {{ student_faculty.name|default:"Profilingizda fakultet ko'rsatilmagan" }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label required">Kontrakt Summasi (so'm)</label>
+                <input
+                    type="number"
+                    name="contract_amount"
+                    class="form-input"
+                    placeholder="Masalan: 50000000"
+                    min="1"
+                    step="1"
+                    required
+                    value="{{ contract_amount }}"
+                >
+                <div class="form-helper">💡 Milliondan ortiq summalarni kiriting</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Ariza Tavsifi</label>
+                <textarea 
+                    name="description"
+                    class="form-input"
+                    rows="4"
+                    placeholder="Arizangizning qo'shimcha tavsifi..."
+                ></textarea>
+                <div class="form-helper">Bu bo'lim ixtiyoriy</div>
+            </div>
+        </div>
+
+        <!-- Documents Section -->
+        <div class="form-card">
+            <div class="form-section-title">📄 Hujjatlar</div>
+            
+            <p style="color: #64748b; margin-bottom: 1.5rem;">
+                ℹ️ Quyidagi hujjatlarni yuklash imkoni bor. Hujjatlar .pdf, .docx, .doc formatida bo'lishi kerak (maksimal 10MB).
+            </p>
+
+            <!-- Documents Summary -->
+            <div class="documents-summary">
+                {% for doc_type in document_types %}
+                <div class="document-item" data-category="{{ doc_type.category }}">
+                    <div class="document-item-name">
+                        <div class="document-item-icon">{{ doc_type.icon }}</div>
+                        <div class="document-item-info">
+                            <div class="document-item-title">{{ doc_type.name }}</div>
+                            <div class="document-item-status">{{ doc_type.description }}</div>
+                        </div>
+                    </div>
+                    <div class="document-item-action">
+                        <button 
+                            type="button" 
+                            class="btn-upload-doc"
+                            onclick="openUploadModal('{{ doc_type.category }}', '{{ doc_type.name }}', '{{ doc_type.icon }}')"
+                        >
+                            📤 Yuklash
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+            <a href="{% url 'main:my_applications' %}" class="btn btn-secondary">
+                ← Orqaga
+            </a>
+            <button type="submit" class="btn btn-primary">
+                ✅ Arizani Yuborish
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Upload Modal -->
+<div id="uploadModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">
+                <span id="modalIcon">📄</span>
+                <span id="modalTitle">Hujjat yuklash</span>
+            </h2>
+            <button type="button" class="modal-close" onclick="closeUploadModal()">×</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon">📤</div>
+                <div class="upload-text">Fayl tanlang yoki bu yerga tashlang</div>
+                <div class="upload-helper">PDF, DOCX yoki DOC (maksimal 10MB)</div>
+            </div>
+            <input
+                type="file"
+                id="fileInput"
+                class="file-input"
+                accept=".pdf,.docx,.doc"
+                multiple
+            >
+            <div class="uploaded-files-list" id="uploadedFilesList"></div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn-modal btn-modal-secondary" onclick="closeUploadModal()">
+                Bekor qilish
+            </button>
+            <button type="button" class="btn-modal btn-modal-primary" onclick="uploadFiles()">
+                ✅ Tayyor
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentCategory = '';
+    let selectedFiles = [];
+
+    function openUploadModal(category, title, icon) {
+        currentCategory = category;
+        selectedFiles = [];
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalIcon').textContent = icon;
+        document.getElementById('uploadedFilesList').innerHTML = '';
+        document.getElementById('uploadModal').classList.add('show');
+    }
+
+    function closeUploadModal() {
+        document.getElementById('uploadModal').classList.remove('show');
+        document.getElementById('fileInput').value = '';
+        selectedFiles = [];
+        currentCategory = '';
+    }
+
+    // File input change handler
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+        selectedFiles = Array.from(e.target.files);
+        updateFilesList();
+    });
+
+    // Drag and drop
+    const uploadArea = document.getElementById('uploadArea');
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        selectedFiles = Array.from(e.dataTransfer.files);
+        updateFilesList();
+    });
+
+    function updateFilesList() {
+        const list = document.getElementById('uploadedFilesList');
+        list.innerHTML = '';
+
+        selectedFiles.forEach((file, index) => {
+            const item = document.createElement('div');
+            item.className = 'uploaded-file-item';
+            item.innerHTML = `
+                <span class="uploaded-file-name">✅ ${file.name}</span>
+                <button type="button" class="btn-remove-file" onclick="removeFile(${index})">Olib tashlash</button>
+            `;
+            list.appendChild(item);
+        });
+    }
+
+    function removeFile(index) {
+        selectedFiles.splice(index, 1);
+        updateFilesList();
+    }
+
+    function uploadFiles() {
+        if (selectedFiles.length === 0) {
+            alert('❌ Iltimos, fayl tanlang!');
+            return;
+        }
+
+        // Add files to form
+        const form = document.getElementById('applicationForm');
+        const dataTransfer = new DataTransfer();
+        
+        selectedFiles.forEach(file => {
+            dataTransfer.items.add(file);
+        });
+
+        // Create hidden input for this document type
+        let input = document.querySelector(`input[name="doc_${currentCategory}"]`);
+        if (!input) {
+            input = document.createElement('input');
+            input.type = 'file';
+            input.name = `doc_${currentCategory}`;
+            input.className = 'file-input';
+            input.multiple = true;
+            form.appendChild(input);
+        }
+
+        input.files = dataTransfer.files;
+
+        // Update document item status
+        const docItem = document.querySelector(`[data-category="${currentCategory}"]`);
+        const statusBadge = docItem.querySelector('.document-item-status');
+        statusBadge.textContent = `✅ ${selectedFiles.length} ta fayl yuklandi`;
+        statusBadge.classList.add('uploaded');
+
+        const uploadBtn = docItem.querySelector('.btn-upload-doc');
+        uploadBtn.textContent = `✅ ${selectedFiles.length} ta fayl`;
+        uploadBtn.classList.add('uploaded');
+
+        closeUploadModal();
+    }
+
+    // Form validation
+    document.getElementById('applicationForm').addEventListener('submit', (e) => {
+        const contract = document.querySelector('input[name="contract_amount"]').value;
+
+        if (!contract || contract <= 0) {
+            e.preventDefault();
+            alert('❌ Iltimos, to\'g\'ri summa kiriting!');
+            return;
+        }
+    });
+
+    // Close modal when clicking outside
+    window.addEventListener('click', function(event) {
+        const modal = document.getElementById('uploadModal');
+        if (event.target == modal) {
+            closeUploadModal();
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,867 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Ro'yxatdan o'tish{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --success: #10b981;
+        --success-light: #d1fae5;
+        --warning: #f59e0b;
+        --warning-light: #fef3c7;
+        --danger: #ef4444;
+        --danger-light: #fee2e2;
+        --surface: #ffffff;
+        --surface-hover: #f8fafc;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --text-muted: #94a3b8;
+        --border: #e2e8f0;
+        --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+    
+
+    body {
+        font-family: 'DM Sans', sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Animated background elements */
+    body::before {
+        content: '';
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        border-radius: 50%;
+        top: -250px;
+        right: -250px;
+        animation: float 20s ease-in-out infinite;
+    }
+
+    body::after {
+        content: '';
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+        border-radius: 50%;
+        bottom: -200px;
+        left: -200px;
+        animation: float 25s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translate(0, 0) rotate(0deg);
+        }
+        33% {
+            transform: translate(30px, -30px) rotate(120deg);
+        }
+        66% {
+            transform: translate(-20px, 20px) rotate(240deg);
+        }
+    }
+
+    .register-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .register-card {
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        box-shadow: 
+            0 30px 60px rgba(0, 0, 0, 0.2),
+            0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+        width: 100%;
+        max-width: 720px;
+        padding: 3rem;
+        animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .register-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .logo-section {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .logo-wrapper {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 1.5rem;
+        position: relative;
+    }
+
+    .logo-wrapper::before {
+        content: '';
+        position: absolute;
+        inset: -8px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 24px;
+        opacity: 0.15;
+        animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 0.15;
+        }
+        50% {
+            transform: scale(1.05);
+            opacity: 0.25;
+        }
+    }
+
+    .logo-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 20px;
+        background: white;
+        padding: 1rem;
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+        position: relative;
+        z-index: 1;
+    }
+
+    .logo-section h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a202c;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+    }
+
+    .logo-section p {
+        font-size: 0.95rem;
+        color: #64748b;
+        font-weight: 400;
+    }
+
+    .register-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .form-group {
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.01em;
+    }
+
+    .form-group label .required {
+        color: #ef4444;
+        margin-left: 2px;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.125rem;
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0.5;
+        transition: all 0.3s ease;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.875rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.9375rem;
+        font-family: 'DM Sans', sans-serif;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: white;
+        color: #1a202c;
+    }
+
+    .form-control.with-icon {
+        padding-left: 2.75rem;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 
+            0 0 0 4px rgba(102, 126, 234, 0.1),
+            0 4px 12px rgba(102, 126, 234, 0.15);
+        transform: translateY(-2px);
+    }
+
+    .form-control:focus + .input-icon {
+        opacity: 1;
+        color: #6366f1;
+    }
+
+    .form-control::placeholder {
+        color: #94a3b8;
+    }
+
+    select.form-control {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        padding-right: 2.5rem;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.125rem;
+        color: #64748b;
+        transition: color 0.2s ease;
+        padding: 0.25rem;
+        z-index: 2;
+    }
+
+    .password-toggle:hover {
+        color: #6366f1;
+    }
+
+    .role-selector {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .role-option {
+        position: relative;
+    }
+
+    .role-option input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .role-label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: white;
+    }
+
+    .role-option input[type="radio"]:checked + .role-label {
+        border-color: #6366f1;
+        background: rgba(102, 126, 234, 0.05);
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .role-label:hover {
+        border-color: #cbd5e1;
+        transform: translateY(-2px);
+    }
+
+    .role-icon {
+        font-size: 2rem;
+    }
+
+    .role-title {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: #1a202c;
+    }
+
+    .role-desc {
+        font-size: 0.8125rem;
+        color: #64748b;
+        text-align: center;
+    }
+
+    .btn-register {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+        margin-top: 0.5rem;
+    }
+
+    .btn-register::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .btn-register:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-register:hover::before {
+        left: 100%;
+    }
+
+    .btn-register:active {
+        transform: translateY(0);
+    }
+
+    .form-footer {
+        margin-top: 1.5rem;
+        text-align: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .form-footer p {
+        font-size: 0.9375rem;
+        color: #64748b;
+        margin-bottom: 0.75rem;
+    }
+
+    .link-login {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #6366f1;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        transition: all 0.2s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+    }
+
+    .link-login:hover {
+        background: rgba(102, 126, 234, 0.1);
+        color: #5a67d8;
+        transform: translateX(-2px);
+    }
+
+    /* Student fields (hidden by default when sponsor selected) */
+    #student-fields {
+        display: block;
+    }
+
+    /* Error messages */
+    .errorlist {
+        list-style: none;
+        margin: 0.5rem 0 0 0;
+        padding: 0;
+    }
+
+    .errorlist li {
+        background: #fee;
+        color: #c53030;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        margin-bottom: 0.5rem;
+        border-left: 3px solid #fc8181;
+        animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+
+    /* Messages from Django */
+    .messages {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        max-width: 400px;
+    }
+
+    .alert {
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        animation: slideInRight 0.4s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(100px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .alert-success {
+        background: #d1fae5;
+        color: #065f46;
+        border-left: 4px solid #10b981;
+    }
+
+    .alert-error {
+        background: #fee;
+        color: #991b1b;
+        border-left: 4px solid #ef4444;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .register-container {
+            padding: 1rem;
+        }
+
+        .register-card {
+            padding: 2rem 1.5rem;
+        }
+
+        .logo-section h1 {
+            font-size: 1.75rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .role-selector {
+            grid-template-columns: 1fr;
+        }
+
+        .messages {
+            left: 1rem;
+            right: 1rem;
+            top: 1rem;
+        }
+    }
+
+    /* Loading state */
+    .btn-register.loading {
+        pointer-events: none;
+        opacity: 0.7;
+    }
+
+    .btn-register.loading::after {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        top: 50%;
+        left: 50%;
+        margin-left: -8px;
+        margin-top: -8px;
+        border: 2px solid white;
+        border-radius: 50%;
+        border-top-color: transparent;
+        animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="register-container">
+    <div class="register-card">
+        <div class="logo-section">
+            <div class="logo-wrapper">
+                <img src="{% static 'assets/img/image.png' %}" alt="Logo">
+            </div>
+            <h1>Ro'yxatdan o'tish</h1>
+            <p>Tizimdan foydalanish uchun ro'yxatdan o'ting</p>
+        </div>
+
+        <form method="post" class="register-form" id="registerForm">
+            {% csrf_token %}
+
+            <!-- Role Selection -->
+            <div class="form-group">
+                <label>Rolni tanlang <span class="required">*</span></label>
+                <div class="role-selector">
+                    <div class="role-option">
+                        <input type="radio" name="role" value="student" id="role_student" checked>
+                        <label for="role_student" class="role-label">
+                            <span class="role-icon">🎓</span>
+                            <span class="role-title">Talaba</span>
+                            <span class="role-desc">Sponsorlik olish</span>
+                        </label>
+                    </div>
+                    <div class="role-option">
+                        <input type="radio" name="role" value="sponsor" id="role_sponsor">
+                        <label for="role_sponsor" class="role-label">
+                            <span class="role-icon">💼</span>
+                            <span class="role-title">Sponsor</span>
+                            <span class="role-desc">Sponsorlik qilish</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Name Fields -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="id_first_name">Ism <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input
+                            type="text" 
+                            class="form-control with-icon" 
+                            id="id_first_name" 
+                            name="first_name" 
+                            placeholder="Ismingiz"
+                            required
+                        >
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="id_last_name">Familiya <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input
+                            type="text" 
+                            class="form-control with-icon" 
+                            id="id_last_name" 
+                            name="last_name" 
+                            placeholder="Familiyangiz"
+                            required
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Username and Email -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="id_username">Foydalanuvchi nomi <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">@</span>
+                        <input
+                            type="text" 
+                            class="form-control with-icon" 
+                            id="id_username" 
+                            name="username" 
+                            placeholder="username"
+                            required
+                        >
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="id_email">Email <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉️</span>
+                        <input
+                            type="email" 
+                            class="form-control with-icon" 
+                            id="id_email" 
+                            name="email" 
+                            placeholder="email@example.com"
+                            required
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Fields -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="id_password">Parol <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input
+                            type="password" 
+                            class="form-control with-icon" 
+                            id="id_password" 
+                            name="password" 
+                            placeholder="Parol kiriting"
+                            required
+                        >
+                        <button type="button" class="password-toggle" id="togglePassword1">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="id_password_confirm">Parolni tasdiqlang <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input
+                            type="password" 
+                            class="form-control with-icon" 
+                            id="id_password_confirm" 
+                            name="password_confirm" 
+                            placeholder="Parolni qayta kiriting"
+                            required
+                        >
+                        <button type="button" class="password-toggle" id="togglePassword2">👁️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group">
+                <label for="id_phone_number">Telefon raqam</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">📱</span>
+                    <input
+                        type="text"
+                        class="form-control with-icon" 
+                        id="id_phone_number" 
+                        name="phone_number" 
+                        placeholder="+998 90 123 45 67"
+                    >
+                </div>
+            </div>
+
+            <!-- Student-specific fields (only for students) -->
+            <div id="student-fields">
+                <div class="form-group">
+                    <label for="id_university">Universitet <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🏛️</span>
+                        <select class="form-control with-icon" id="id_university" name="university" required>
+                            <option value="">Universitetni tanlang</option>
+                            {% for university in universities %}
+                                <option value="{{ university.id }}">{{ university.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="id_faculty">Fakultet <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🏫</span>
+                        <select class="form-control with-icon" id="id_faculty" name="faculty" required>
+                            <option value="">Fakultetni tanlang</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="id_student_type">O'qish turi <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🎓</span>
+                        <select class="form-control with-icon" id="id_student_type" name="student_type" required>
+                            <option value="">O'qish turini tanlang</option>
+                            <option value="bachelor">Bakalavr</option>
+                            <option value="magistrature">Magistratura</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="id_course">Kurs <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">#️⃣</span>
+                        <select class="form-control with-icon" id="id_course" name="course" required>
+                            <option value="">Kursni tanlang</option>
+                            <option value="1">1-kurs</option>
+                            <option value="2">2-kurs</option>
+                            <option value="3">3-kurs</option>
+                            <option value="4">4-kurs</option>
+                            <option value="5">5-kurs</option>
+                            <option value="6">6-kurs</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-register" id="registerBtn">
+                Ro'yxatdan o'tish
+            </button>
+        </form>
+
+        <div class="form-footer">
+            <p>Allaqachon ro'yxatdan o'tganmisiz?</p>
+            <a href="{% url 'main:login' %}" class="link-login">
+                <span>←</span>
+                <span>Kirish</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+        // Faculty AJAX loader
+        const facultyField = document.getElementById('id_faculty');
+        document.getElementById('id_university').addEventListener('change', function() {
+            const universityId = this.value;
+            facultyField.innerHTML = '<option value="">Fakultetni tanlang</option>';
+            if (universityId) {
+                fetch(`/api/faculties/${universityId}/`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.faculties) {
+                            data.faculties.forEach(faculty => {
+                                const option = document.createElement('option');
+                                option.value = faculty.id;
+                                option.textContent = faculty.name;
+                                facultyField.appendChild(option);
+                            });
+                        }
+                    });
+            }
+        });
+    // Password toggles
+    const togglePassword1 = document.getElementById('togglePassword1');
+    const passwordInput1 = document.getElementById('id_password');
+    const togglePassword2 = document.getElementById('togglePassword2');
+    const passwordInput2 = document.getElementById('id_password_confirm');
+
+    togglePassword1.addEventListener('click', function() {
+        const type = passwordInput1.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput1.setAttribute('type', type);
+        this.textContent = type === 'password' ? '👁️' : '🙈';
+    });
+
+    togglePassword2.addEventListener('click', function() {
+        const type = passwordInput2.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput2.setAttribute('type', type);
+        this.textContent = type === 'password' ? '👁️' : '🙈';
+    });
+
+    // Role switching
+    const studentRadio = document.getElementById('role_student');
+    const sponsorRadio = document.getElementById('role_sponsor');
+    const studentFields = document.getElementById('student-fields');
+    const universityField = document.getElementById('id_university');
+
+    function updateFields() {
+        if (studentRadio.checked) {
+            studentFields.style.display = 'block';
+            universityField.required = true;
+        } else {
+            studentFields.style.display = 'none';
+            universityField.required = false;
+        }
+    }
+
+    studentRadio.addEventListener('change', updateFields);
+    sponsorRadio.addEventListener('change', updateFields);
+
+    // Form submission with loading state
+    const registerForm = document.getElementById('registerForm');
+    const registerBtn = document.getElementById('registerBtn');
+
+    registerForm.addEventListener('submit', function() {
+        registerBtn.classList.add('loading');
+        registerBtn.textContent = '';
+    });
+
+    // Auto-hide messages after 5 seconds
+    setTimeout(function() {
+        const messages = document.querySelectorAll('.alert');
+        messages.forEach(function(message) {
+            message.style.animation = 'slideInRight 0.4s ease reverse';
+            setTimeout(function() {
+                message.remove();
+            }, 400);
+        });
+    }, 5000);
+
+    // Initialize on page load
+    updateFields();
+</script>
+{% endblock %}

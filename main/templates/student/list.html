@@ -1,0 +1,865 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Talabalar ro'yxati{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --success: #10b981;
+        --success-light: #d1fae5;
+        --warning: #f59e0b;
+        --warning-light: #fef3c7;
+        --danger: #ef4444;
+        --danger-light: #fee2e2;
+        --surface: #ffffff;
+        --surface-hover: #f8fafc;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --text-muted: #94a3b8;
+        --border: #e2e8f0;
+        --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+    
+
+    
+
+    
+
+    .page-container {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem;
+    }
+
+    /* Header */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .page-title-section {
+        flex: 1;
+    }
+
+    .page-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 0.25rem;
+        letter-spacing: -0.02em;
+    }
+
+    .page-subtitle {
+        font-size: 0.95rem;
+        color: #64748b;
+    }
+
+    /* Balance Card */
+    .balance-card {
+        background: var(--gradient-1);
+        color: white;
+        padding: 1.5rem 2rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+        min-width: 280px;
+    }
+
+    .balance-label {
+        font-size: 0.875rem;
+        opacity: 0.9;
+        margin-bottom: 0.5rem;
+    }
+
+    .balance-amount {
+        font-family: 'Outfit', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    /* Filters */
+    .filters-section {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        border: 1px solid #e2e8f0;
+    }
+
+    .filters-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .filter-group label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 0.5rem;
+    }
+
+    .filter-control {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 0.9375rem;
+        transition: all 0.2s ease;
+    }
+
+    .filter-control:focus {
+        outline: none;
+        border-color: #6366f1;
+    }
+
+    /* Applications Grid */
+    .applications-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .application-card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .application-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        border-color: #6366f1;
+    }
+
+    .card-header {
+        background: var(--surface-hover);
+        padding: 1.25rem;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .student-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: var(--gradient-1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: white;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .student-info {
+        flex: 1;
+    }
+
+    .student-name {
+        font-weight: 700;
+        font-size: 1.125rem;
+        color: #0f172a;
+        margin-bottom: 0.25rem;
+    }
+
+    .student-meta {
+        font-size: 0.875rem;
+        color: #94a3b8;
+    }
+
+    .card-body {
+        padding: 1.25rem;
+    }
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-size: 0.875rem;
+        color: #64748b;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .amount-value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: #6366f1;
+    }
+
+    .remaining-value {
+        color: #f59e0b;
+    }
+
+    .card-footer {
+        padding: 1.25rem;
+        background: var(--surface-hover);
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .btn-sponsor {
+        flex: 1;
+        padding: 0.875rem;
+        background: #6366f1;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .btn-sponsor:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    .btn-view-docs {
+        padding: 0.875rem 1rem;
+        background: #10b981;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+    }
+
+    .btn-view-docs:hover {
+        background: #059669;
+        transform: translateY(-2px);
+    }
+
+    .btn-view-docs.no-docs {
+        background: #94a3b8;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .btn-view-docs.no-docs:hover {
+        transform: none;
+    }
+
+    .docs-badge {
+        background: white;
+        color: #10b981;
+        padding: 0.25rem 0.5rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.active {
+        display: flex;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .modal {
+        background: white;
+        border-radius: 16px;
+        max-width: 700px;
+        width: 90%;
+        max-height: 80vh;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .modal-header {
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--surface-hover);
+    }
+
+    .modal-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .modal-student-name {
+        font-size: 0.875rem;
+        color: #94a3b8;
+        font-weight: 400;
+        margin-top: 0.25rem;
+    }
+
+    .modal-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: none;
+        background: white;
+        color: #64748b;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        font-size: 1.25rem;
+    }
+
+    .modal-close:hover {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+
+    .modal-body {
+        padding: 2rem;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+    .documents-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .document-item {
+        background: var(--surface-hover);
+        padding: 1rem;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        transition: all 0.2s ease;
+    }
+
+    .document-item:hover {
+        background: #e2e8f0;
+    }
+
+    .document-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .document-type {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .doc-icon {
+        font-size: 1.25rem;
+    }
+
+    .doc-name {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .document-meta {
+        font-size: 0.75rem;
+        color: #94a3b8;
+    }
+
+    .document-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-shrink: 0;
+    }
+
+    .btn-download,
+    .btn-view {
+        padding: 0.5rem 0.875rem;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 0.8rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        white-space: nowrap;
+    }
+
+    .btn-download {
+        background: #6366f1;
+        color: white;
+    }
+
+    .btn-download:hover {
+        background: var(--primary-dark);
+    }
+
+    .btn-view {
+        background: #10b981;
+        color: white;
+    }
+
+    .btn-view:hover {
+        background: #059669;
+    }
+
+    .modal-empty {
+        text-align: center;
+        padding: 3rem 2rem;
+    }
+
+    .modal-empty-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.4;
+    }
+
+    .modal-empty-text {
+        color: #64748b;
+        font-size: 0.95rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        opacity: 0.4;
+    }
+
+    .empty-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.375rem;
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-text {
+        font-size: 0.9375rem;
+        color: #64748b;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .page-container {
+            padding: 1.5rem 1rem;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+        }
+
+        .applications-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .balance-card {
+            min-width: 100%;
+        }
+
+        .card-footer {
+            flex-direction: column;
+        }
+
+        .btn-view-docs {
+            width: 100%;
+        }
+
+        .modal {
+            width: 95%;
+        }
+
+        .modal-body {
+        padding: 2rem;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+        .document-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .document-actions {
+            width: 100%;
+        }
+
+        .btn-download,
+        .btn-view {
+            flex: 1;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-title-section">
+            <h1 class="page-title">👨‍🎓 Talabalar ro'yxati</h1>
+            <p class="page-subtitle">Sponsorlik qilish uchun talabalarni tanlang</p>
+        </div>
+        {% if sponsor_balance %}
+        <div class="balance-card">
+            <div class="balance-label">💰 Mavjud balans</div>
+            <div class="balance-amount">{{ sponsor_balance|floatformat:0 }} so'm</div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-section">
+        <form method="get" class="filters-grid">
+            <div class="filter-group">
+                <label for="region">🌍 Region</label>
+                <select name="region" id="region" class="filter-control">
+                    <option value="">Barcha regionlar</option>
+                    {% for region in regions %}
+                        <option value="{{ region.id }}" {% if selected_region.id == region.id %}selected{% endif %}>
+                            {{ region.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="city">🏙️ Shahar</label>
+                <select name="city" id="city" class="filter-control">
+                    <option value="">Barcha shaharlar</option>
+                    {% for city in cities %}
+                        <option value="{{ city.id }}" {% if selected_city == city.id|stringformat:"s" %}selected{% endif %}>
+                            {{ city.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="university">🏛️ Universitet</label>
+                <select name="university" id="university" class="filter-control">
+                    <option value="">Barcha universitetlar</option>
+                    {% for uni in universities %}
+                        <option value="{{ uni.id }}">{{ uni.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="search">🔍 Qidirish</label>
+                <inputbody {
+                    type="text" 
+                    name="search" 
+                    id="search" 
+                    class="filter-control"
+                    placeholder="Ism yoki username..."
+                    value="{{ request.GET.search }}"
+                >
+            </div>
+        </form>
+    </div>
+
+    <!-- Applications Grid -->
+    {% if applications %}
+        <div class="applications-grid">
+            {% for app in applications %}
+            <div class="application-card">
+                <div class="card-header">
+                    <div class="student-avatar">
+                        {{ app.student.first_name|first|upper }}{{ app.student.last_name|first|upper }}
+                    </div>
+                    <div class="student-info">
+                        <div class="student-name">{{ app.student.get_full_name }}</div>
+                        <div class="student-meta">@{{ app.student.username }}</div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="info-row">
+                        <span class="info-label">🏛️ Universitet</span>
+                        <span class="info-value">{{ app.university.name|truncatewords:4 }}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">💰 Kontrakt summasi</span>
+                        <span class="amount-value">{{ app.contract_amount|floatformat:0 }} so'm</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">✅ To'langan</span>
+                        <span class="info-value">{{ app.get_total_paid|floatformat:0 }} so'm</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">⏳ Qolgan</span>
+                        <span class="amount-value remaining-value">{{ app.get_remaining_amount|floatformat:0 }} so'm</span>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    {% if app.documents.all %}
+                        <button class="btn-view-docs" onclick="showDocuments({{ app.id }})">
+                            📄 <span class="docs-badge">{{ app.documents.count }}</span>
+                        </button>
+                    {% else %}
+                        <button class="btn-view-docs no-docs" disabled>
+                            📄 Hujjat yo'q
+                        </button>
+                    {% endif %}
+                    <a href="{% url 'main:create_payment' app.id %}" class="btn-sponsor">
+                        💳 Sponsorlik qilish
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <h3 class="empty-title">Arizalar topilmadi</h3>
+            <p class="empty-text">
+                Hozircha sponsorlik qilish uchun arizalar yo'q yoki filterlar bo'yicha natija topilmadi.
+            </p>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Documents Modal -->
+<div class="modal-overlay" id="documentsModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h3 class="modal-title">
+                    📄 Talaba hujjatlari
+                </h3>
+                <div class="modal-student-name" id="modalStudentName"></div>
+            </div>
+            <button class="modal-close" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-body" id="documentsModalBody">
+            <!-- Content will be loaded via JavaScript -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // Application data with documents
+    const applicationsData = {
+        {% for app in applications %}
+        {{ app.id }}: {
+            student: {
+                name: "{{ app.student.get_full_name }}",
+                username: "{{ app.student.username }}"
+            },
+            documents: [
+                {% for doc in app.documents.all %}
+                {
+                    type: {
+                        icon: "{{ doc.document_type.icon }}",
+                        name: "{{ doc.document_type.name }}"
+                    },
+                    file: {
+                        url: "{{ doc.file.url }}",
+                        name: "{{ doc.file.name|truncatewords:3 }}"
+                    },
+                    date: "{{ doc.uploaded_at|date:'d.m.Y H:i' }}"
+                }{% if not forloop.last %},{% endif %}
+                {% endfor %}
+            ]
+        }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    };
+
+    function showDocuments(appId) {
+        const modal = document.getElementById('documentsModal');
+        const modalBody = document.getElementById('documentsModalBody');
+        const modalStudentName = document.getElementById('modalStudentName');
+        const appData = applicationsData[appId];
+
+        if (!appData) {
+            closeModal();
+            return;
+        }
+
+        // Set student name
+        modalStudentName.textContent = `${appData.student.name} (@${appData.student.username})`;
+
+        if (appData.documents.length === 0) {
+            modalBody.innerHTML = `
+                <div class="modal-empty">
+                    <div class="modal-empty-icon">📭</div>
+                    <p class="modal-empty-text">Bu talaba hujjat yuklamagan</p>
+                </div>
+            `;
+        } else {
+            const documentItems = appData.documents.map(doc => `
+                <div class="document-item">
+                    <div class="document-info">
+                        <div class="document-type">
+                            <span class="doc-icon">${doc.type.icon}</span>
+                            <span class="doc-name">${doc.type.name}</span>
+                        </div>
+                        <div class="document-meta">
+                            📅 ${doc.date} • Fayl: ${doc.file.name}
+                        </div>
+                    </div>
+                    <div class="document-actions">
+                        <a href="${doc.file.url}" download class="btn-download">
+                            ⬇️ Yuklab olish
+                        </a>
+                        <a href="${doc.file.url}" target="_blank" class="btn-view">
+                            👁️ Ko'rish
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            modalBody.innerHTML = `
+                <div class="documents-list">${documentItems}</div>
+            `;
+        }
+
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('documentsModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Close modal on overlay click
+    document.getElementById('documentsModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
+    });
+
+    // Auto-submit form on filter change
+    document.querySelectorAll('.filter-control').forEach(control => {
+        control.addEventListener('change', function() {
+            if (this.name !== 'search') {
+                this.form.submit();
+            }
+        });
+    });
+
+    // Format amount with spaces
+    function formatAmount(num) {
+        return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    // Format all amounts in cards
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.amount-value, .remaining-value, .balance-amount, .info-value').forEach(el => {
+            const text = el.textContent.trim();
+            const match = text.match(/^([\d.]+)\s*so'm$/);
+            if (match) {
+                const number = formatAmount(parseFloat(match[1]));
+                el.textContent = `${number} so'm`;
+            }
+        });
+    });
+</script>
+{% endblock %}

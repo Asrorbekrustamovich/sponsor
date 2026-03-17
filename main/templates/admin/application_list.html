@@ -1,0 +1,879 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Arizalarni boshqarish - Admin{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --success: #10b981;
+        --success-light: #d1fae5;
+        --warning: #f59e0b;
+        --warning-light: #fef3c7;
+        --danger: #ef4444;
+        --danger-light: #fee2e2;
+        --surface: #ffffff;
+        --surface-hover: #f8fafc;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --text-muted: #94a3b8;
+        --border: #e2e8f0;
+        --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+    
+
+    
+
+    .page-container {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem;
+    }
+
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    .page-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #0f172a;
+    }
+
+    .page-subtitle {
+        color: #64748b;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-icon {
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: #64748b;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        padding: 0.5rem;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        overflow-x: auto;
+        flex-wrap: wrap;
+    }
+
+    .filter-tab {
+        padding: 0.75rem 1.5rem;
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        color: #64748b;
+    }
+
+    .filter-tab:hover {
+        background: var(--surface-hover);
+    }
+
+    .filter-tab.active {
+        background: #6366f1;
+        color: white;
+    }
+
+    /* Applications Grid */
+    .applications-grid {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .application-card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .application-card:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-header {
+        background: var(--surface-hover);
+        padding: 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .student-section {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex: 1;
+        min-width: 250px;
+    }
+
+    .student-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: var(--gradient-1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: white;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .student-info h3 {
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+        color: #0f172a;
+    }
+
+    .student-meta {
+        font-size: 0.875rem;
+        color: #94a3b8;
+    }
+
+    .status-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .status-checking {
+        background: var(--warning-light);
+        color: #92400e;
+    }
+
+    .status-approved {
+        background: var(--success-light);
+        color: #065f46;
+    }
+
+    .status-rejected {
+        background: var(--danger-light);
+        color: #991b1b;
+    }
+
+    .card-body {
+        padding: 1.25rem;
+    }
+    .info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .info-label {
+        font-size: 0.875rem;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .amount-value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: #6366f1;
+    }
+
+    .description-section {
+        grid-column: 1 / -1;
+        padding-top: 1rem;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .description-text {
+        color: #64748b;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    /* Documents Section Styles */
+    .documents-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .document-item {
+        background: var(--surface-hover);
+        padding: 1rem;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        transition: all 0.2s ease;
+    }
+
+    .document-item:hover {
+        background: white;
+        border-color: #6366f1;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+    }
+
+    .document-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .document-type {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .doc-icon {
+        font-size: 1.25rem;
+    }
+
+    .doc-name {
+        font-weight: 600;
+        color: #0f172a;
+        word-break: break-word;
+    }
+
+    .document-meta {
+        font-size: 0.8rem;
+        color: #94a3b8;
+    }
+
+    .document-action {
+        display: flex;
+        gap: 0.5rem;
+        flex-shrink: 0;
+    }
+
+    .btn-download,
+    .btn-view {
+        padding: 0.5rem 0.875rem;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 0.8rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        white-space: nowrap;
+    }
+
+    .btn-download {
+        background: #6366f1;
+        color: white;
+    }
+
+    .btn-download:hover {
+        background: #4f46e5;
+        transform: translateY(-1px);
+    }
+
+    .btn-view {
+        background: #10b981;
+        color: white;
+    }
+
+    .btn-view:hover {
+        background: #059669;
+        transform: translateY(-1px);
+    }
+
+    .card-footer {
+        padding: 1.5rem;
+        background: var(--surface-hover);
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        flex: 1;
+        min-width: 120px;
+        padding: 0.875rem;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .btn-approve {
+        background: #10b981;
+        color: white;
+    }
+
+    .btn-approve:hover {
+        background: #059669;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-reject {
+        background: #ef4444;
+        color: white;
+    }
+
+    .btn-reject:hover {
+        background: #dc2626;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .btn:active {
+        transform: translateY(0);
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        opacity: 0.4;
+    }
+
+    .empty-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.375rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #0f172a;
+    }
+
+    .empty-text {
+        color: #64748b;
+    }
+
+    /* Modal/Dialog Styles */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-overlay.active {
+        display: flex;
+    }
+
+    .modal {
+        background: white;
+        border-radius: 16px;
+        max-width: 500px;
+        width: 90%;
+        padding: 2rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #0f172a;
+    }
+
+    .modal-text {
+        color: #64748b;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .modal-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .btn-modal {
+        flex: 1;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn-cancel {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+
+    .btn-cancel:hover {
+        background: #d1d5db;
+    }
+
+    .btn-confirm {
+        background: #6366f1;
+        color: white;
+    }
+
+    .btn-confirm:hover {
+        background: #4f46e5;
+    }
+
+    /* Loading State */
+    .loading {
+        display: inline-block;
+        width: 1rem;
+        height: 1rem;
+        border: 3px solid rgba(59, 130, 246, 0.3);
+        border-radius: 50%;
+        border-top-color: #6366f1;
+        animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .page-container {
+            padding: 1.5rem 1rem;
+        }
+
+        .card-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .student-section {
+            width: 100%;
+        }
+
+        .card-body {
+        padding: 1.25rem;
+    }
+        .card-footer {
+            flex-direction: column;
+        }
+
+        .btn {
+            min-width: unset;
+            width: 100%;
+        }
+
+        .filter-tabs {
+            flex-direction: column;
+        }
+
+        .filter-tab {
+            width: 100%;
+            text-align: left;
+        }
+
+        .status-badge {
+            width: 100%;
+        }
+
+        .document-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .document-action {
+            width: 100%;
+        }
+
+        .btn-download,
+        .btn-view {
+            flex: 1;
+            justify-content: center;
+        }
+    }
+
+    /* Success/Error Messages */
+    .alert {
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+
+    .alert-success {
+        background: var(--success-light);
+        color: #065f46;
+        border: 1px solid #6ee7b7;
+    }
+
+    .alert-error {
+        background: var(--danger-light);
+        color: #991b1b;
+        border: 1px solid #fca5a5;
+    }
+
+    .alert-warning {
+        background: var(--warning-light);
+        color: #92400e;
+        border: 1px solid #fcd34d;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">📝 Arizalarni boshqarish</h1>
+        <p class="page-subtitle">Talabalarning arizalarini ko'rib chiqing va tasdiqlang</p>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="alerts">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+            <span onclick="this.parentElement.style.display='none';" style="float:right; cursor:pointer; font-weight:bold;">×</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-label">Jami arizalar</div>
+            <div class="stat-value">{{ total_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-label">Tekshirilmoqda</div>
+            <div class="stat-value">{{ checking_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-label">Tasdiqlangan</div>
+            <div class="stat-value">{{ approved_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">❌</div>
+            <div class="stat-label">Rad etilgan</div>
+            <div class="stat-value">{{ rejected_count }}</div>
+        </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+        <button class="filter-tab {% if not status_filter %}active{% endif %}" 
+                onclick="filterByStatus('')">
+            Barchasi ({{ total_count }})
+        </button>
+        <button class="filter-tab {% if status_filter == 'checking' %}active{% endif %}" 
+                onclick="filterByStatus('checking')">
+            ⏳ Tekshirilmoqda ({{ checking_count }})
+        </button>
+        <button class="filter-tab {% if status_filter == 'approved' %}active{% endif %}" 
+                onclick="filterByStatus('approved')">
+            ✅ Tasdiqlangan ({{ approved_count }})
+        </button>
+        <button class="filter-tab {% if status_filter == 'rejected' %}active{% endif %}" 
+                onclick="filterByStatus('rejected')">
+            ❌ Rad etilgan ({{ rejected_count }})
+        </button>
+    </div>
+
+    <!-- Applications Grid -->
+    {% if applications %}
+        <div class="applications-grid">
+            {% for app in applications %}
+            <div class="application-card">
+                <div class="card-header">
+                    <div class="student-section">
+                        <div class="student-avatar">
+                            {{ app.student.first_name|first|upper }}{{ app.student.last_name|first|upper }}
+                        </div>
+                        <div class="student-info">
+                            <h3>{{ app.student.get_full_name }}</h3>
+                            <div class="student-meta">
+                                @{{ app.student.username }} • {{ app.student.email }}
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        {% if app.status == 'checking' %}
+                            <span class="status-badge status-checking">⏳ Tekshirilmoqda</span>
+                        {% elif app.status == 'approved' %}
+                            <span class="status-badge status-approved">✅ Tasdiqlangan</span>
+                        {% elif app.status == 'rejected' %}
+                            <span class="status-badge status-rejected">❌ Rad etilgan</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="info-item">
+                        <div class="info-label">🏛️ Universitet</div>
+                        <div class="info-value">{{ app.university.name|truncatewords:5 }}</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">💰 Kontrakt summasi</div>
+                        <div class="amount-value">{{ app.contract_amount|floatformat:0 }} so'm</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">✅ To'langan summa</div>
+                        <div class="info-value">{{ app.get_total_paid|floatformat:0 }} so'm</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">⏳ Qolgan summa</div>
+                        <div class="info-value">{{ app.get_remaining_amount|floatformat:0 }} so'm</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">📅 Yaratilgan vaqt</div>
+                        <div class="info-value">{{ app.created_at|date:'d.m.Y H:i' }}</div>
+                    </div>
+
+                    {% if app.description %}
+                    <div class="description-section">
+                        <div class="info-label">📋 Qo'shimcha ma'lumot</div>
+                        <div class="description-text">{{ app.description }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Documents Section -->
+                {% if app.documents.all %}
+                <div class="card-body" style="border-top: 1px solid #e2e8f0; padding-top: 1.5rem;">
+                    <div style="grid-column: 1 / -1;">
+                        <div class="info-label" style="margin-bottom: 1rem;">📄 Yuklagan hujjatlar ({{ app.documents.count }} ta)</div>
+                        <div class="documents-list">
+                            {% for doc in app.documents.all %}
+                            <div class="document-item">
+                                <div class="document-info">
+                                    <div class="document-type">
+                                        <span class="doc-icon">{{ doc.document_type.icon }}</span>
+                                        <span class="doc-name">{{ doc.document_type.name }}</span>
+                                    </div>
+                                    <div class="document-meta">
+                                        📅 {{ doc.uploaded_at|date:'d.m.Y H:i' }} • Fayl: {{ doc.file.name|truncatewords:3 }}
+                                    </div>
+                                </div>
+                                <div class="document-action">
+                                    <a href="{{ doc.file.url }}" download class="btn-download" title="Yuklab olish">
+                                        ⬇️ Yuklab olish
+                                    </a>
+                                    <a href="{{ doc.file.url }}" target="_blank" class="btn-view" title="Ko'rish">
+                                        👁️ Ko'rish
+                                    </a>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="card-body" style="border-top: 1px solid #e2e8f0; padding-top: 1.5rem;">
+                    <div style="grid-column: 1 / -1;">
+                        <div class="info-label">📄 Yuklagan hujjatlar</div>
+                        <div style="color: #94a3b8; font-size: 0.95rem;">
+                            Hujjat yuklangan emas
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if app.status == 'checking' %}
+                <div class="card-footer">
+                    <form method="post" action="{% url 'main:update_application_status' app.id %}" style="flex: 1;">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="approved">
+                        <button type="submit" class="btn btn-approve" onclick="return confirm('Bu arizani tasdiqlaysizmi?')">
+                            ✅ Tasdiqlash
+                        </button>
+                    </form>
+                    <form method="post" action="{% url 'main:update_application_status' app.id %}" style="flex: 1;">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="rejected">
+                        <button type="submit" class="btn btn-reject" onclick="return confirm('Bu arizani rad etasizmi?')">
+                            ❌ Rad etish
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+
+                <!-- Approved/Rejected Status Footer -->
+                {% if app.status == 'approved' %}
+                <div class="card-footer" style="background: #dcfce7; border-top: 1px solid #86efac;">
+                    <div style="width: 100%; text-align: center; color: #065f46; font-weight: 600;">
+                        ✅ Ariza {{ app.created_at|date:'d.m.Y H:i' }} da tasdiqlandi
+                    </div>
+                </div>
+                {% elif app.status == 'rejected' %}
+                <div class="card-footer" style="background: #fee2e2; border-top: 1px solid #fca5a5;">
+                    <div style="width: 100%; text-align: center; color: #991b1b; font-weight: 600;">
+                        ❌ Ariza {{ app.created_at|date:'d.m.Y H:i' }} da rad etildi
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <h3 class="empty-title">Arizalar topilmadi</h3>
+            <p class="empty-text">
+                {% if status_filter %}
+                    Bu statusda hozircha arizalar yo'q.
+                {% else %}
+                    Hozircha hech qanday ariza yuborilmagan.
+                {% endif %}
+            </p>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    function filterByStatus(status) {
+        const url = new URL(window.location);
+        if (status) {
+            url.searchParams.set('status', status);
+        } else {
+            url.searchParams.delete('status');
+        }
+        window.location.href = url.toString();
+    }
+
+    // Format amounts
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.amount-value, .stat-value').forEach(el => {
+            const text = el.textContent.trim();
+            const match = text.match(/^([\d.]+)\s*so'm$/);
+            if (match) {
+                const number = match[1].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+                el.textContent = `${number} so'm`;
+            } else if (!isNaN(text) && text !== '') {
+                const number = parseInt(text).toLocaleString('ru-RU');
+                el.textContent = number;
+            }
+        });
+
+        // Auto-close alerts after 5 seconds
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.opacity = '0';
+                    alert.style.transition = 'opacity 0.3s ease';
+                    setTimeout(() => {
+                        alert.style.display = 'none';
+                    }, 300);
+                }, 4000);
+            });
+        }, 100);
+    });
+
+    // Confirm deletion with better UI
+    function confirmAction(action, title) {
+        return confirm(`${title} uchun tasdiqlaysizmi?`);
+    }
+</script>
+{% endblock %}

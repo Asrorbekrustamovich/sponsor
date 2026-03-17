@@ -1,0 +1,1180 @@
+{% load static %}
+<link
+  href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  rel="stylesheet">
+
+<style>
+  :root {
+    --sidebar-bg: #ffffff;
+    --sidebar-border: #e5e7eb;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --accent: #3b82f6;
+    --accent-light: #dbeafe;
+    --hover-bg: #f9fafb;
+    --active-bg: #eff6ff;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --success: #10b981;
+    --success-light: #dcfce7;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .sidebar {
+    width: 260px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--sidebar-border);
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    box-shadow: var(--shadow-md);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* Logo Section */
+  .sidebar-logo {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--sidebar-border);
+    background: linear-gradient(180deg, #fafbfc 0%, #ffffff 100%);
+    flex-shrink: 0;
+  }
+
+  .logo-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .logo-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+  }
+
+  @keyframes shine {
+    0% {
+      transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+
+    100% {
+      transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+  }
+
+  .logo-container:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 32px rgba(59, 130, 246, 0.35);
+  }
+
+  .logo-container img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sidebar-logo h4 {
+    margin: 0;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .sidebar-tagline {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Sponsor Balance Card */
+  .sponsor-balance-card {
+    margin: 0.75rem 0.75rem;
+    padding: 0.95rem 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.25);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+
+  .sponsor-balance-card::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    right: -30%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .sponsor-balance-card::after {
+    content: '';
+    position: absolute;
+    bottom: -40%;
+    left: -20%;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .balance-label {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .balance-amount {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .btn-topup {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    background: rgba(255, 255, 255, 0.95);
+    color: #667eea;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.2);
+  }
+
+  .btn-topup:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(102, 126, 234, 0.3);
+    background: #fafbfc;
+  }
+
+  /* Menu Section */
+  .sidebar-content {
+    flex: 1;
+    padding: 1.5rem 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .menu-section {
+    padding: 0 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .menu-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0 0.75rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .sidebar-menu li {
+    margin-bottom: 0.25rem;
+  }
+
+  .sidebar-menu a,
+  .sidebar-menu button {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 12px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+  }
+
+  .sidebar-menu a::before,
+  .sidebar-menu button::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar-menu a:hover,
+  .sidebar-menu button:hover {
+    background: var(--hover-bg);
+    color: var(--text-primary);
+    transform: translateX(2px);
+  }
+
+  .sidebar-menu a.active {
+    background: var(--active-bg);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .sidebar-menu a.active::before {
+    transform: scaleY(1);
+  }
+
+  .sidebar-menu button.logout-btn {
+    color: var(--danger);
+  }
+
+  .sidebar-menu button.logout-btn::before {
+    background: var(--danger);
+  }
+
+  .sidebar-menu button.logout-btn:hover {
+    background: var(--danger-light);
+    color: var(--danger);
+  }
+
+  .menu-icon {
+    font-size: 1.25rem;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .menu-text {
+    flex: 1;
+  }
+
+  /* User Profile Section */
+  .sidebar-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--sidebar-border);
+    background: var(--hover-bg);
+    flex-shrink: 0;
+  }
+
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: white;
+    border-radius: 12px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--sidebar-border);
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+  }
+
+  .user-profile:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .user-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .user-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-role {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: capitalize;
+  }
+
+  .user-university {
+    font-size: 0.7rem;
+    color: #8b5cf6;
+    font-weight: 600;
+    margin-top: 0.2rem;
+  }
+
+  .admin-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-left: 0.5rem;
+  }
+
+  .logout-form {
+    margin: 0;
+    padding: 0;
+  }
+
+  .logout-form button {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);
+  }
+
+  .logout-form button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+  }
+
+  /* MODALS STYLES */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal {
+    background: white;
+    border-radius: 16px;
+    max-width: 550px;
+    width: 90%;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+    margin: 2rem auto;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .modal-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--sidebar-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 100%);
+  }
+
+  .modal-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    background: var(--hover-bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 1.25rem;
+  }
+
+  .modal-close:hover {
+    background: var(--sidebar-border);
+  }
+
+  .modal-body {
+    padding: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 0.875rem;
+    border: 2px solid var(--sidebar-border);
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .info-display {
+    padding: 1rem;
+    background: var(--active-bg);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--accent);
+  }
+
+  .info-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+  }
+
+  .info-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .modal-footer {
+    padding: 1.5rem 2rem;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    background: var(--hover-bg);
+  }
+
+  .btn-modal {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9375rem;
+  }
+
+  .btn-modal-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+  }
+
+  .btn-modal-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  }
+
+  .btn-modal-secondary {
+    background: var(--hover-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--sidebar-border);
+  }
+
+  .btn-modal-secondary:hover {
+    background: var(--sidebar-border);
+  }
+
+  .success-message {
+    padding: 1rem;
+    background: var(--success-light);
+    border-left: 4px solid var(--success);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    color: #065f46;
+    font-weight: 500;
+  }
+
+
+
+  body {
+    margin-left: 260px;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar {
+      width: 280px;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar.active {
+      transform: translateX(0);
+    }
+
+    body {
+      margin-left: 0;
+    }
+  }
+
+  .sidebar-content::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sidebar-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-content::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 3px;
+  }
+</style>
+
+<nav class="sidebar">
+  <!-- Logo Section -->
+  <div class="sidebar-logo">
+    <div class="logo-container">
+      <img src="{% static 'assets/img/image.png' %}" alt="TMQ Logo">
+    </div>
+    <h4>TMQ</h4>
+    <p class="sidebar-tagline">Ta'lim Moliya Qo'llab-quvvatlash</p>
+  </div>
+
+  <!-- Sponsor Balance Card -->
+  {% if user.is_authenticated and user.role == 'sponsor' %}
+  <div class="sponsor-balance-card">
+    <div class="balance-label">💰 Mavjud balans</div>
+    <div class="balance-amount">{{ user.project_transaction_card|floatformat:0|default:"0" }} so'm</div>
+    <button class="btn-topup" onclick="openTopupModal()">
+      💳 To'ldirish
+    </button>
+  </div>
+  {% endif %}
+
+  <!-- Menu Section -->
+  <div class="sidebar-content">
+    <div class="menu-section">
+      <span class="menu-label">Menu</span>
+      <ul class="sidebar-menu">
+        {% if user.is_authenticated %}
+        {% if user.is_staff %}
+        <li>
+          <a href="{% url 'main:application_list' %}"
+            class="{% if 'manage/applications' in request.path %}active{% endif %}">
+            <span class="menu-icon">📝</span>
+            <span class="menu-text">Arizalarni boshqarish</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'main:admin_payment_list' %}"
+            class="{% if 'manage/payments' in request.path %}active{% endif %}">
+            <span class="menu-icon">💳</span>
+            <span class="menu-text">To'lovlarni boshqarish</span>
+          </a>
+        </li>
+        <li>
+          <a href="/admin/" target="_blank">
+            <span class="menu-icon">🔧</span>
+            <span class="menu-text">Django Admin</span>
+          </a>
+        </li>
+        {% else %}
+        <li>
+          <a href="{% url 'main:dashboard' %}"
+            class="{% if request.path == '/dashboard/' or request.path == '/' %}active{% endif %}">
+            <span class="menu-icon">🏠</span>
+            <span class="menu-text">Dashboard</span>
+          </a>
+        </li>
+
+        {% if user.role == 'student' %}
+        <li>
+          <a href="{% url 'main:my_applications' %}"
+            class="{% if 'my-applications' in request.path or 'application' in request.path %}active{% endif %}">
+            <span class="menu-icon">📋</span>
+            <span class="menu-text">Mening arizalarim</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'main:create_application' %}"
+            class="{% if 'create-application' in request.path %}active{% endif %}">
+            <span class="menu-icon">➕</span>
+            <span class="menu-text">Ariza yaratish</span>
+          </a>
+        </li>
+        {% endif %}
+
+        {% if user.role == 'sponsor' %}
+        <li>
+          <a href="{% url 'main:student_list' %}" class="{% if 'students' in request.path %}active{% endif %}">
+            <span class="menu-icon">👨‍🎓</span>
+            <span class="menu-text">Talabalar</span>
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'main:payment_list' %}" class="{% if 'payments' in request.path %}active{% endif %}">
+            <span class="menu-icon">💳</span>
+            <span class="menu-text">Mening to'lovlarim</span>
+          </a>
+        </li>
+        {% endif %}
+        {% endif %}
+
+        <li>
+          <form method="post" action="{% url 'main:logout' %}" style="margin: 0;">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+              <span class="menu-icon">🚪</span>
+              <span class="menu-text">Chiqish</span>
+            </button>
+          </form>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- User Profile Footer -->
+  {% if user.is_authenticated %}
+  <div class="sidebar-footer">
+    <!-- Student Profile Card (Clickable) -->
+    {% if user.role == 'student' %}
+    <div class="user-profile" onclick="openStudentProfileModal()">
+      <div class="user-avatar">
+        {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+      </div>
+      <div class="user-info">
+        <div class="user-name">{{ user.get_full_name|truncatechars:18 }}</div>
+        <div class="user-role">👨‍🎓 Talaba</div>
+        {% if user.university %}
+        <div class="user-university">📚 {{ user.university.name|truncatechars:16 }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Admin/Sponsor Profile Card (Non-clickable) -->
+    {% else %}
+    <div class="user-profile" style="cursor: default;">
+      <div class="user-avatar" style="background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);">
+        {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+      </div>
+      <div class="user-info">
+        <div class="user-name">
+          {{ user.get_full_name|truncatechars:18 }}
+          {% if user.is_staff %}<span class="admin-badge">Admin</span>{% endif %}
+        </div>
+        <div class="user-role">
+          {% if user.is_staff %}System Administrator{% else %}💰 Sponsor{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Logout Button -->
+    <form method="post" action="{% url 'main:logout' %}" class="logout-form">
+      {% csrf_token %}
+      <button type="submit">
+        🚪 Tizimdan chiqish
+      </button>
+    </form>
+  </div>
+  {% endif %}
+</nav>
+
+<!-- ======================== STUDENT PROFILE MODAL ======================== -->
+{% if user.is_authenticated and user.role == 'student' %}
+<div class="modal-overlay" id="studentProfileModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">👤 Mening Profilim</h3>
+      <button class="modal-close" onclick="closeStudentProfileModal()">×</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Display Mode -->
+      <div id="displayMode">
+        <!-- Full Name -->
+        <div class="info-display">
+          <div class="info-label">📝 Ismi va Familiyasi</div>
+          <div class="info-value">{{ user.get_full_name }}</div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="form-row">
+          <div class="info-display">
+            <div class="info-label">📧 Email</div>
+            <div class="info-value">{{ user.email }}</div>
+          </div>
+          <div class="info-display">
+            <div class="info-label">📱 Telefon</div>
+            <div class="info-value">{{ user.phone_number|default:"—" }}</div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="form-row">
+          <div class="info-display">
+            <div class="info-label">🌍 Viloyat</div>
+            <div class="info-value">{{ user.region.name|default:"—" }}</div>
+          </div>
+          <div class="info-display">
+            <div class="info-label">🏙️ Shahar</div>
+            <div class="info-value">{{ user.city.name|default:"—" }}</div>
+          </div>
+        </div>
+
+        <!-- University -->
+        <div class="info-display">
+          <div class="info-label">📚 Universitet</div>
+          <div class="info-value">{{ user.university.name|default:"—" }}</div>
+        </div>
+
+        <!-- Education -->
+        <div class="form-row">
+          <div class="info-display">
+            <div class="info-label">🎓 O'qish Turi</div>
+            <div class="info-value">
+              {% if user.student_type == 'bachelor' %}
+              Bakalavr
+              {% elif user.student_type == 'magistrature' %}
+              Magistratura
+              {% else %}
+              —
+              {% endif %}
+            </div>
+          </div>
+          <div class="info-display">
+            <div class="info-label">📖 Kurs</div>
+            <div class="info-value">
+              {% if user.course %}
+              {{ user.course }}-kurs
+              {% else %}
+              —
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Faculty -->
+        <div class="info-display">
+          <div class="info-label">🏫 Fakul'tet</div>
+          <div class="info-value">{{ user.faculty.name|default:"—" }}</div>
+        </div>
+      </div>
+
+      <!-- Edit Mode -->
+      <div id="editMode" style="display: none;">
+        <div class="success-message">
+          ✏️ Siz profilingizni o'zgartirmoqdasiz. Barcha maydonlarni to'ldiring!
+        </div>
+
+        <form id="studentProfileForm" method="post" action="{% url 'main:update_student_profile' %}">
+          {% csrf_token %}
+
+          <!-- Full Name -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first_name">Ismi *</label>
+              <input type="text" class="form-control" id="first_name" name="first_name" value="{{ user.first_name }}"
+                required>
+            </div>
+            <div class="form-group">
+              <label for="last_name">Familiyasi *</label>
+              <input type="text" class="form-control" id="last_name" name="last_name" value="{{ user.last_name }}"
+                required>
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+            </div>
+            <div class="form-group">
+              <label for="phone_number">Telefon</label>
+              <input type="tel" class="form-control" id="phone_number" name="phone_number"
+                value="{{ user.phone_number|default:'' }}">
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="region">Viloyat</label>
+              <select class="form-control" id="region" name="region" onchange="loadCities()">
+                <option value="">— Tanlang —</option>
+                {% load static %}
+                <!-- Django template me region ma'lumotlarini yuklay olish uchun -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="city">Shahar</label>
+              <select class="form-control" id="city" name="city">
+                <option value="">— Tanlang —</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- University -->
+          <div class="form-group">
+            <label for="university">Universitet *</label>
+            <select class="form-control" id="university" name="university" required>
+              <option value="">— Tanlang —</option>
+              <!-- Universities will be loaded here -->
+            </select>
+          </div>
+
+          <!-- Education -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="student_type">O'qish Turi</label>
+              <select class="form-control" id="student_type" name="student_type">
+                <option value="">— Tanlang —</option>
+                <option value="bachelor" {% if user.student_type|stringformat:'s' == 'bachelor' %}selected{% endif %}>Bakalavr</option>
+                <option value="magistrature" {% if user.student_type|stringformat:'s' == 'magistrature' %}selected{% endif %}>Magistratura
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="course">Kurs</label>
+              <select class="form-control" id="course" name="course">
+                <option value="">— Tanlang —</option>
+                <option value="1" {% if user.course|stringformat:'s' == '1' %}selected{% endif %}>1-kurs</option>
+                <option value="2" {% if user.course|stringformat:'s' == '2' %}selected{% endif %}>2-kurs</option>
+                <option value="3" {% if user.course|stringformat:'s' == '3' %}selected{% endif %}>3-kurs</option>
+                <option value="4" {% if user.course|stringformat:'s' == '4' %}selected{% endif %}>4-kurs</option>
+                <option value="5" {% if user.course|stringformat:'s' == '5' %}selected{% endif %}>5-kurs</option>
+                <option value="6" {% if user.course|stringformat:'s' == '6' %}selected{% endif %}>6-kurs</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Faculty -->
+          <div class="form-group">
+            <label for="faculty">Fakul'tet</label>
+            <select class="form-control" id="faculty" name="faculty">
+              <option value="">— Tanlang —</option>
+              <!-- Faculties will be loaded here -->
+            </select>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <!-- Display Mode Buttons -->
+      <div id="displayModeButtons" style="width: 100%; display: flex; gap: 1rem;">
+        <button type="button" class="btn-modal btn-modal-secondary" onclick="closeStudentProfileModal()">
+          Yopish
+        </button>
+        <button type="button" class="btn-modal btn-modal-primary" onclick="enableEditMode()">
+          ✏️ Tahrir qilish
+        </button>
+      </div>
+
+      <!-- Edit Mode Buttons -->
+      <div id="editModeButtons" style="width: 100%; display: none; gap: 1rem;">
+        <button type="button" class="btn-modal btn-modal-secondary" onclick="disableEditMode()">
+          Bekor qilish
+        </button>
+        <button type="button" class="btn-modal btn-modal-primary" onclick="saveProfile()">
+          💾 Saqlash
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- ======================== TOPUP BALANCE MODAL ======================== -->
+<div class="modal-overlay" id="topupModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">💳 Hisobni to'ldirish</h3>
+      <button class="modal-close" onclick="closeTopupModal()">×</button>
+    </div>
+    <form method="post" action="{% url 'main:topup_balance' %}" id="topupForm">
+      {% csrf_token %}
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="amount">To'ldirish summasi (so'm) *</label>
+          <input type="number" class="form-control" id="amount" name="amount" placeholder="Masalan: 1000000" min="1000"
+            step="1000" required>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem;">
+            💡 Minimal: 1,000 so'm
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="card_number">Plastik karta raqami *</label>
+          <input type="text" class="form-control" id="card_number" name="card_number" placeholder="8600 1234 5678 9012"
+            maxlength="19" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="expiry">Amal qilish muddati *</label>
+            <input type="text" class="form-control" id="expiry" name="expiry" placeholder="MM/YY" maxlength="5"
+              required>
+          </div>
+          <div class="form-group">
+            <label for="cvv">CVV *</label>
+            <input type="text" class="form-control" id="cvv" name="cvv" placeholder="123" maxlength="3" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal btn-modal-secondary" onclick="closeTopupModal()">
+          Bekor qilish
+        </button>
+        <button type="submit" class="btn-modal btn-modal-primary">
+          ✅ To'ldirish
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // ============== STUDENT PROFILE MODAL ==============
+  function openStudentProfileModal() {
+    const modal = document.getElementById('studentProfileModal');
+    if (modal) {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeStudentProfileModal() {
+    const modal = document.getElementById('studentProfileModal');
+    if (modal) {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      disableEditMode(); // Reset edit mode
+    }
+  }
+
+  function enableEditMode() {
+    document.getElementById('displayMode').style.display = 'none';
+    document.getElementById('editMode').style.display = 'block';
+    document.getElementById('displayModeButtons').style.display = 'none';
+    document.getElementById('editModeButtons').style.display = 'flex';
+
+    // Load universities
+    loadUniversities();
+    loadRegions();
+  }
+
+  function disableEditMode() {
+    document.getElementById('displayMode').style.display = 'block';
+    document.getElementById('editMode').style.display = 'none';
+    document.getElementById('displayModeButtons').style.display = 'flex';
+    document.getElementById('editModeButtons').style.display = 'none';
+  }
+
+  function saveProfile() {
+    const form = document.getElementById('studentProfileForm');
+    if (form) {
+      form.submit();
+    }
+  }
+
+  function loadUniversities() {
+    // Placeholder - server dan universities yuborilishi kerak
+    // Siz bu yerga AJAX call qo'shishingiz mumkin
+    console.log('Universities loading...');
+  }
+
+  function loadRegions() {
+    // Placeholder - server dan regions yuborilishi kerak
+    console.log('Regions loading...');
+  }
+
+  function loadCities() {
+    const regionSelect = document.getElementById('region');
+    const regionId = regionSelect.value;
+    if (regionId) {
+      // AJAX call to load cities
+      console.log('Loading cities for region:', regionId);
+    }
+  }
+
+  // ============== TOPUP MODAL ==============
+  function openTopupModal() {
+    document.getElementById('topupModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeTopupModal() {
+    document.getElementById('topupModal').classList.remove('active');
+    document.body.style.overflow = '';
+    document.getElementById('topupForm').reset();
+  }
+
+  // Format card number
+  document.getElementById('card_number')?.addEventListener('input', function (e) {
+    let value = e.target.value.replace(/\s/g, '');
+    let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+    e.target.value = formattedValue;
+  });
+
+  // Format expiry date
+  document.getElementById('expiry')?.addEventListener('input', function (e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length >= 2) {
+      value = value.slice(0, 2) + '/' + value.slice(2, 4);
+    }
+    e.target.value = value;
+  });
+
+  // CVV - only numbers
+  document.getElementById('cvv')?.addEventListener('input', function (e) {
+    e.target.value = e.target.value.replace(/\D/g, '');
+  });
+
+  // Close modal on overlay click
+  document.getElementById('topupModal')?.addEventListener('click', function (e) {
+    if (e.target === this) {
+      closeTopupModal();
+    }
+  });
+
+  document.getElementById('studentProfileModal')?.addEventListener('click', function (e) {
+    if (e.target === this) {
+      closeStudentProfileModal();
+    }
+  });
+
+  // Close modal on Escape key
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeTopupModal();
+      closeStudentProfileModal();
+    }
+  });
+
+  // Logout confirmation
+  document.querySelectorAll('.logout-form').forEach(form => {
+    form.addEventListener('submit', function (e) {
+      if (!confirm('Tizimdan chiqmoqchimisiz?')) {
+        e.preventDefault();
+      }
+    });
+  });
+</script>

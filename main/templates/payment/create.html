@@ -1,0 +1,649 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}To'lov yaratish{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --success: #10b981;
+        --success-light: #d1fae5;
+        --warning: #f59e0b;
+        --warning-light: #fef3c7;
+        --danger: #ef4444;
+        --danger-light: #fee2e2;
+        --surface: #ffffff;
+        --surface-hover: #f8fafc;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --text-muted: #94a3b8;
+        --border: #e2e8f0;
+        --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+    
+
+    
+
+    .page-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.875rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #0f172a;
+    }
+
+    .page-subtitle {
+        color: #64748b;
+        font-size: 0.95rem;
+    }
+
+    /* Alerts */
+    .alert {
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .alert-error {
+        background: var(--danger-light);
+        color: #991b1b;
+        border: 1px solid #fca5a5;
+    }
+
+    .alert-success {
+        background: var(--success-light);
+        color: #065f46;
+        border: 1px solid #6ee7b7;
+    }
+
+    .alert-close {
+        margin-left: auto;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1.25rem;
+    }
+
+    /* Cards */
+    .card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: #0f172a;
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .info-item:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-size: 0.9rem;
+        color: #64748b;
+    }
+
+    .info-value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .amount-value {
+        font-size: 1.25rem;
+        color: #6366f1;
+        font-weight: 700;
+    }
+
+    .remaining-highlight {
+        background: var(--warning-light);
+        padding: 0.75rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+        border-left: 4px solid #f59e0b;
+    }
+
+    .remaining-highlight .info-value {
+        font-size: 1.5rem;
+        color: #92400e;
+    }
+
+    /* Form */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #0f172a;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 0.875rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-family: 'Outfit', sans-serif;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+        background: white;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .form-input:invalid {
+        border-color: #ef4444;
+    }
+
+    .form-helper {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin-top: 0.5rem;
+        line-height: 1.4;
+    }
+
+    .form-error {
+        color: #ef4444;
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+    }
+
+    /* Quick Amounts */
+    .quick-amounts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .quick-amount-btn {
+        padding: 0.75rem;
+        background: var(--surface-hover);
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: #0f172a;
+        font-size: 0.9rem;
+    }
+
+    .quick-amount-btn:hover {
+        border-color: #6366f1;
+        background: #6366f1;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .quick-amount-btn:active {
+        transform: translateY(0);
+    }
+
+    /* Buttons */
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 1rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-primary {
+        background: #6366f1;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #4f46e5;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .btn-secondary {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+
+    .btn-secondary:hover {
+        background: #d1d5db;
+    }
+
+    .btn:active {
+        transform: translateY(0);
+    }
+
+    /* Balance Info Cards */
+    .balance-section {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        border: 1px solid #7dd3fc;
+        box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+    }
+
+    .balance-title {
+        font-size: 0.875rem;
+        color: #0369a1;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .balance-value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #0369a1;
+    }
+
+    .balance-info {
+        font-size: 0.85rem;
+        color: #0c4a6e;
+        margin-top: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .page-container {
+            padding: 1.5rem 1rem;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+
+        .quick-amounts {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    /* Helper classes */
+    .text-center {
+        text-align: center;
+    }
+
+    .mt-2 {
+        margin-top: 1rem;
+    }
+
+    .text-muted {
+        color: #94a3b8;
+    }
+
+    /* Validation message */
+    .validation-message {
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        display: none;
+    }
+
+    .validation-message.error {
+        color: #ef4444;
+        display: block;
+    }
+
+    .validation-message.warning {
+        color: #f59e0b;
+        display: block;
+    }
+
+    .validation-message.success {
+        color: #10b981;
+        display: block;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <!-- Header -->
+    <div class="page-header">
+        <h1 class="page-title">💳 To'lov Yaratish</h1>
+        <p class="page-subtitle">Talabaga o'z mablag'ingizni yuborish</p>
+    </div>
+
+    <!-- Error Messages -->
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+        <span class="alert-close" onclick="this.parentElement.style.display='none';">×</span>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <!-- Student Info -->
+    <div class="card">
+        <div class="card-title">👨‍🎓 Talaba Ma'lumoti</div>
+        <div class="info-item">
+            <span class="info-label">Nomi</span>
+            <span class="info-value">{{ application.student.get_full_name }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Email</span>
+            <span class="info-value text-muted" style="font-size: 0.9rem;">{{ application.student.email }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Username</span>
+            <span class="info-value text-muted" style="font-size: 0.9rem;">@{{ application.student.username }}</span>
+        </div>
+    </div>
+
+    <!-- Application Info -->
+    <div class="card">
+        <div class="card-title">🏛️ Ariza Ma'lumoti</div>
+        <div class="info-item">
+            <span class="info-label">Universitet</span>
+            <span class="info-value">{{ application.university.name }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Kontrakt Summasi</span>
+            <span class="info-value amount-value" id="contract-amount">{{ application.contract_amount|floatformat:0 }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">To'langan Summa</span>
+            <span class="info-value amount-value" id="paid-amount">{{ application.get_total_paid|floatformat:0 }}</span>
+        </div>
+        <div class="remaining-highlight">
+            <div class="info-label">Qolgan Summa</div>
+            <div class="amount-value" id="remaining-amount">{{ remaining_amount|floatformat:0 }}</div>
+        </div>
+    </div>
+
+    <!-- Sponsor Balance Info -->
+    <div class="balance-section">
+        <div class="balance-title">💰 Sizning Balans</div>
+        <div class="balance-value" id="sponsor-balance">{{ sponsor_balance|floatformat:0 }}</div>
+        <div class="balance-info">
+            ✅ To'langan: <strong>0 so'm</strong> | 
+            ⏳ Committed: <strong>{{ sponsor_total_committed|floatformat:0 }}</strong> so'm | 
+            💵 Mavjud: <strong id="available-balance-display">{{ available_balance|floatformat:0 }}</strong> so'm
+        </div>
+    </div>
+
+    <!-- Payment Form -->
+    <form method="post" action="{% url 'main:create_payment' application.id %}">
+        {% csrf_token %}
+
+        <div class="card">
+            <div class="card-title">💳 To'lov Summasi</div>
+
+            <!-- Amount Input -->
+            <div class="form-group">
+                <label class="form-label">Summa (so'm)</label>
+                <inputbody {
+                    type="number" 
+                    name="amount" 
+                    id="amount-input"
+                    class="form-input"
+                    placeholder="Summa kiriting"
+                    min="1"
+                    max="{{ max_donation }}"
+                    step="1"
+                    required
+                >
+                <div class="form-helper">
+                    Min: <strong>1</strong> | Max: <strong id="max-donation-display">{{ max_donation|floatformat:0 }}</strong> so'm
+                </div>
+                <div class="validation-message" id="validation-msg"></div>
+            </div>
+
+            <!-- Quick Amount Buttons -->
+            <div>
+                <label class="form-label">Tez To'lov:</label>
+                <div class="quick-amounts">
+                    <button type="button" class="quick-amount-btn" onclick="setAmount({{ remaining_amount|floatformat:0 }})">
+                        To'liq to'lash
+                    </button>
+                    <button type="button" class="quick-amount-btn" onclick="setAmountHalf()">
+                        Yarmini to'lash
+                    </button>
+                    <button type="button" class="quick-amount-btn" onclick="setAmount(1000000)">
+                        1M so'm
+                    </button>
+                    <button type="button" class="quick-amount-btn" onclick="setAmount(500000)">
+                        500K so'm
+                    </button>
+                </div>
+            </div>
+
+            <!-- Amount Info -->
+            <div class="form-helper mt-2">
+                <div>✅ Kiritilgan summa: <strong id="display-amount">0</strong> so'm</div>
+                <div>⏳ Qoladi: <strong id="display-remaining">{{ remaining_amount|floatformat:0 }}</strong> so'm</div>
+                <div>💵 Balansdan: <strong id="display-balance-remaining">{{ available_balance|floatformat:0 }}</strong> so'm</div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+            <a href="{% url 'main:student_list' %}" class="btn btn-secondary">
+                ← Orqaga
+            </a>
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+                💳 To'lovni Yuborish
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // ========== CONFIGURATION ==========
+    const remainingAmount = parseInt("{{ remaining_amount|floatformat:0 }}") || 0;
+    const sponsorBalance = parseInt("{{ sponsor_balance|floatformat:0 }}") || 0;
+    const sponsorCommitted = parseInt("{{ sponsor_total_committed|floatformat:0 }}") || 0;
+    const availableBalance = parseInt("{{ available_balance|floatformat:0 }}") || 0;
+
+    // ========== DOM ELEMENTS ==========
+    const amountInput = document.getElementById('amount-input');
+    const displayAmount = document.getElementById('display-amount');
+    const displayRemaining = document.getElementById('display-remaining');
+    const displayBalanceRemaining = document.getElementById('display-balance-remaining');
+    const submitBtn = document.getElementById('submit-btn');
+    const validationMsg = document.getElementById('validation-msg');
+    const maxDonationDisplay = document.getElementById('max-donation-display');
+
+    // ========== UTILITY FUNCTIONS ==========
+    function formatNumber(num) {
+        return Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function validateAmount(amount) {
+        const messages = [];
+        
+        if (amount <= 0) {
+            messages.push('❌ Summa 0 dan katta bo\'lishi kerak!');
+            return { valid: false, messages };
+        }
+
+        if (amount > remainingAmount) {
+            messages.push(`❌ Talabaning qolgan summasi (${formatNumber(remainingAmount)} so'm) yetmay! Maksimal: ${formatNumber(remainingAmount)} so'm`);
+            return { valid: false, messages };
+        }
+
+        if (amount > availableBalance) {
+            messages.push(`❌ Yetarli mablag' yo'q! Kiritgan summangiz: ${formatNumber(amount)} so'm, Mavjud balans: ${formatNumber(availableBalance)} so'm`);
+            return { valid: false, messages };
+        }
+
+        if ((sponsorCommitted + amount) > sponsorBalance) {
+            messages.push(`❌ Hammasi bo'lib ${formatNumber(sponsorCommitted + amount)} so'm bo'ladi, lekin balans: ${formatNumber(sponsorBalance)} so'm`);
+            return { valid: false, messages };
+        }
+
+        return { valid: true, messages };
+    }
+
+    // ========== EVENT LISTENERS ==========
+    amountInput.addEventListener('input', function() {
+        const amount = parseInt(this.value) || 0;
+
+        // Update display
+        displayAmount.textContent = formatNumber(amount);
+        displayRemaining.textContent = formatNumber(Math.max(0, remainingAmount - amount));
+        displayBalanceRemaining.textContent = formatNumber(Math.max(0, availableBalance - amount));
+
+        // Validate
+        const validation = validateAmount(amount);
+
+        // Show/hide validation message
+        if (amount > 0) {
+            if (validation.valid) {
+                validationMsg.className = 'validation-message success';
+                validationMsg.textContent = '✅ To\'lov qabul qilinadi';
+                submitBtn.disabled = false;
+            } else {
+                validationMsg.className = 'validation-message error';
+                validationMsg.textContent = validation.messages[0];
+                submitBtn.disabled = true;
+            }
+        } else {
+            validationMsg.className = 'validation-message';
+            validationMsg.textContent = '';
+            submitBtn.disabled = true;
+        }
+    });
+
+    // ========== AMOUNT SETTER FUNCTIONS ==========
+    function setAmount(amount) {
+        // Ensure amount doesn't exceed maximum
+        const maxAmount = Math.min(remainingAmount, availableBalance);
+        const finalAmount = Math.min(amount, maxAmount);
+
+        amountInput.value = finalAmount;
+        amountInput.dispatchEvent(new Event('input'));
+    }
+
+    function setAmountHalf() {
+        const maxAmount = Math.min(remainingAmount, availableBalance);
+        const halfAmount = Math.floor(maxAmount / 2);
+        setAmount(halfAmount);
+    }
+
+    // ========== FORM SUBMISSION ==========
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const amount = parseInt(amountInput.value) || 0;
+        const validation = validateAmount(amount);
+
+        if (!validation.valid) {
+            e.preventDefault();
+            alert(validation.messages[0]);
+            return;
+        }
+
+        // Show confirmation
+        if (!confirm(`💳 ${formatNumber(amount)} so'm yuborish tasdiqlaysizmi?`)) {
+            e.preventDefault();
+        }
+    });
+
+    // ========== INITIALIZATION ==========
+    window.addEventListener('DOMContentLoaded', function() {
+        // Format all amount displays
+        document.querySelectorAll('.amount-value').forEach(el => {
+            const text = el.textContent.trim();
+            if (text && text !== '0') {
+                el.textContent = formatNumber(text);
+            }
+        });
+
+        // Initialize inputbody {
+        amountInput.max = Math.min(remainingAmount, availableBalance);
+        displayAmount.textContent = '0';
+        displayRemaining.textContent = formatNumber(remainingAmount);
+        displayBalanceRemaining.textContent = formatNumber(availableBalance);
+        maxDonationDisplay.textContent = formatNumber(Math.min(remainingAmount, availableBalance));
+
+        // Set initial disabled state
+        submitBtn.disabled = true;
+    });
+
+    // ========== KEYBOARD SUPPORT ==========
+    amountInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const amount = parseInt(this.value) || 0;
+            const validation = validateAmount(amount);
+            
+            if (validation.valid) {
+                document.querySelector('form').submit();
+            }
+        }
+    });
+</script>
+{% endblock %}

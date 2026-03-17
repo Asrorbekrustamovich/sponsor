@@ -1,0 +1,46 @@
+/* Stylish form for create_application.html */
+.create-application-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.create-application-card {
+  background: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 32px rgba(31, 41, 55, 0.15);
+  padding: 2.5rem 2rem;
+  max-width: 430px;
+  width: 100%;
+}
+.create-application-card h2 {
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+}
+.create-application-card .form-label {
+  font-weight: 600;
+  color: #334155;
+}
+.create-application-card .form-control {
+  border-radius: 0.75rem;
+  border: 1px solid #cbd5e1;
+  font-size: 1.05rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.2rem;
+}
+.create-application-card textarea.form-control {
+  min-height: 90px;
+}
+.create-application-card .btn-primary {
+  background: linear-gradient(90deg, #6366f1 0%, #2563eb 100%);
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.create-application-card .btn-primary:hover {
+  background: linear-gradient(90deg, #2563eb 0%, #6366f1 100%);
+}

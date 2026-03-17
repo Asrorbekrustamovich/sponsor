@@ -1,0 +1,608 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}To'lovlarni boshqarish - Admin{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --success: #10b981;
+        --success-light: #d1fae5;
+        --warning: #f59e0b;
+        --warning-light: #fef3c7;
+        --danger: #ef4444;
+        --danger-light: #fee2e2;
+        --surface: #ffffff;
+        --surface-hover: #f8fafc;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --text-muted: #94a3b8;
+        --border: #e2e8f0;
+        --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+    
+
+    
+
+    .page-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem;
+    }
+
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    .page-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #0f172a;
+    }
+
+    .page-subtitle {
+        color: #64748b;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .stat-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    /* Filters */
+    .filter-section {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 2rem;
+    }
+
+    .filter-tabs {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-tab {
+        padding: 0.5rem 1rem;
+        background: transparent;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: #64748b;
+    }
+
+    .filter-tab:hover {
+        background: var(--surface-hover);
+    }
+
+    .filter-tab.active {
+        background: #6366f1;
+        color: white;
+        border-color: #6366f1;
+    }
+
+    /* Payments Table */
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+    }
+
+    .payments-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .payments-table th {
+        background: var(--surface-hover);
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: #0f172a;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.9rem;
+    }
+
+    .payments-table td {
+        padding: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        color: #64748b;
+    }
+
+    .payments-table tr:hover {
+        background: var(--surface-hover);
+    }
+
+    .payment-sponsor {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .payment-student {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .payment-amount {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        color: #6366f1;
+    }
+
+    .payment-status {
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: var(--warning-light);
+        color: #92400e;
+    }
+
+    .status-accepted {
+        background: var(--success-light);
+        color: #065f46;
+    }
+
+    .status-rejected {
+        background: var(--danger-light);
+        color: #991b1b;
+    }
+
+    .payment-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-sm {
+        padding: 0.4rem 0.8rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .btn-accept {
+        background: #10b981;
+        color: white;
+    }
+
+    .btn-accept:hover {
+        background: #059669;
+    }
+
+    .btn-reject {
+        background: #ef4444;
+        color: white;
+    }
+
+    .btn-reject:hover {
+        background: #dc2626;
+    }
+
+    .btn-sm:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 3rem 2rem;
+    }
+
+    .empty-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.3;
+    }
+
+    .empty-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #0f172a;
+    }
+
+    .empty-text {
+        color: #64748b;
+    }
+
+    /* Alerts */
+    .alert {
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+
+    .alert-success {
+        background: var(--success-light);
+        color: #065f46;
+        border: 1px solid #6ee7b7;
+    }
+
+    .alert-error {
+        background: var(--danger-light);
+        color: #991b1b;
+        border: 1px solid #fca5a5;
+    }
+
+    /* Modal */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-overlay.active {
+        display: flex;
+    }
+
+    .modal {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        max-width: 500px;
+        width: 90%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #0f172a;
+    }
+
+    .modal-content {
+        margin-bottom: 1.5rem;
+        color: #64748b;
+        line-height: 1.6;
+    }
+
+    .modal-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .btn-modal {
+        flex: 1;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn-cancel {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+
+    .btn-cancel:hover {
+        background: #d1d5db;
+    }
+
+    .btn-confirm {
+        background: #6366f1;
+        color: white;
+    }
+
+    .btn-confirm:hover {
+        background: #4f46e5;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .page-container {
+            padding: 1.5rem 1rem;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-card {
+            padding: 1rem;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+        }
+
+        .payments-table th,
+        .payments-table td {
+            padding: 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .payment-actions {
+            flex-direction: column;
+        }
+
+        .btn-sm {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <!-- Header -->
+    <div class="page-header">
+        <h1 class="page-title">💳 To'lovlarni boshqarish</h1>
+        <p class="page-subtitle">Barcha to'lovlarni ko'rib chiqing va tasdiqlang</p>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+        <span onclick="this.parentElement.style.display='none';" style="float:right; cursor:pointer; font-weight:bold;">×</span>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-label">Jami to'lovlar</div>
+            <div class="stat-value">{{ total_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-label">Kutilmoqda</div>
+            <div class="stat-value">{{ pending_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-label">Tasdiqlangan</div>
+            <div class="stat-value">{{ accepted_count }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">❌</div>
+            <div class="stat-label">Rad etilgan</div>
+            <div class="stat-value">{{ rejected_count }}</div>
+        </div>
+
+        <div class="stat-card" style="grid-column: 1 / -1;">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Jami tasdiqlangan summa</div>
+            <div class="stat-value">{{ total_amount|floatformat:0 }} so'm</div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div style="margin-bottom: 1rem; font-weight: 600; color: #0f172a;">Status bo'yicha filtr:</div>
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterByStatus('')">
+                Barchasi ({{ total_count }})
+            </button>
+            <button class="filter-tab" onclick="filterByStatus('pending')">
+                ⏳ Kutilmoqda ({{ pending_count }})
+            </button>
+            <button class="filter-tab" onclick="filterByStatus('accepted')">
+                ✅ Tasdiqlangan ({{ accepted_count }})
+            </button>
+            <button class="filter-tab" onclick="filterByStatus('rejected')">
+                ❌ Rad etilgan ({{ rejected_count }})
+            </button>
+        </div>
+    </div>
+
+    <!-- Payments Table -->
+    {% if payments %}
+    <div class="table-container">
+        <table class="payments-table">
+            <thead>
+                <tr>
+                    <th style="width: 120px;">ID</th>
+                    <th>Sponsor</th>
+                    <th>Talaba</th>
+                    <th>Universitet</th>
+                    <th style="width: 150px;">Summa</th>
+                    <th style="width: 120px;">Status</th>
+                    <th style="width: 200px;">Sanasi</th>
+                    <th style="width: 150px;">Amallari</th>
+                </tr>
+            </thead>
+            <tbody id="payments-list">
+                {% for payment in payments %}
+                <tr class="payment-row" data-status="{{ payment.status }}">
+                    <td>#{{ payment.id }}</td>
+                    <td>
+                        <div class="payment-sponsor">{{ payment.sponsor.get_full_name }}</div>
+                        <div style="font-size: 0.85rem; color: #94a3b8;">@{{ payment.sponsor.username }}</div>
+                    </td>
+                    <td>
+                        <div class="payment-student">{{ payment.application.student.get_full_name }}</div>
+                        <div style="font-size: 0.85rem; color: #94a3b8;">@{{ payment.application.student.username }}</div>
+                    </td>
+                    <td>{{ payment.application.university.name|truncatewords:3 }}</td>
+                    <td class="payment-amount">{{ payment.amount|floatformat:0 }} so'm</td>
+                    <td>
+                        <span class="payment-status status-{{ payment.status }}">
+                            {% if payment.status == 'pending' %}⏳ Kutilmoqda
+                            {% elif payment.status == 'accepted' %}✅ Tasdiqlangan
+                            {% elif payment.status == 'rejected' %}❌ Rad etilgan
+                            {% endif %}
+                        </span>
+                    </td>
+                    <td>{{ payment.created_at|date:'d.m.Y H:i' }}</td>
+                    <td class="payment-actions">
+                        {% if payment.status == 'pending' %}
+                        <form method="post" action="{% url 'main:update_payment_status' payment.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="accepted">
+                            <button type="submit" class="btn-sm btn-accept" onclick="return confirm('Tasdiqlaysizmi?')">
+                                ✅ Qabul
+                            </button>
+                        </form>
+                        <form method="post" action="{% url 'main:update_payment_status' payment.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="rejected">
+                            <button type="submit" class="btn-sm btn-reject" onclick="return confirm('Rad etasizmi?')">
+                                ❌ Rad
+                            </button>
+                        </form>
+                        {% else %}
+                        <span style="color: #94a3b8; font-size: 0.85rem;">
+                            {% if payment.status == 'accepted' %}
+                                Tasdiqlandi
+                            {% else %}
+                                Rad etildi
+                            {% endif %}
+                        </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="table-container">
+        <div class="empty-state">
+            <div class="empty-icon">💸</div>
+            <h3 class="empty-title">To'lovlar topilmadi</h3>
+            <p class="empty-text">Hozircha hech qanday to'lov yuborilmagan.</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function filterByStatus(status) {
+        const url = new URL(window.location);
+        if (status) {
+            url.searchParams.set('status', status);
+        } else {
+            url.searchParams.delete('status');
+        }
+        window.location.href = url.toString();
+    }
+
+    // Format amounts
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.payment-amount').forEach(el => {
+            const text = el.textContent.trim();
+            const match = text.match(/^([\d.]+)\s*so'm$/);
+            if (match) {
+                const number = match[1].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+                el.textContent = `${number} so'm`;
+            }
+        });
+
+        // Auto-close alerts
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.opacity = '0';
+                    alert.style.transition = 'opacity 0.3s ease';
+                    setTimeout(() => {
+                        alert.style.display = 'none';
+                    }, 300);
+                }, 4000);
+            });
+        }, 100);
+
+        // Active filter tab
+        const params = new URLSearchParams(window.location.search);
+        const statusFilter = params.get('status');
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        if (statusFilter) {
+            document.querySelector(`button[onclick="filterByStatus('${statusFilter}')"]`)?.classList.add('active');
+        } else {
+            document.querySelector(`button[onclick="filterByStatus('')"]`)?.classList.add('active');
+        }
+    });
+</script>
+{% endblock %}
